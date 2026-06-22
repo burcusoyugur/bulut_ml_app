@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Öğrenci Başarı Tahmini</h2>
+    <p>Formdaki değerler BigQuery ML.PREDICT fonksiyonuna gönderilir ve öğrencinin dersten geçme ihtimali hesaplanır.</p>
+</div>
+
+<div class="card">
+    <form method="POST">
+        <div>
+            <label>Bölüm</label>
+            <select name="department">
+                {% for dep in ["Computer Engineering", "Electrical Electronics", "Industrial Engineering", "Software Engineering", "Management Information Systems"] %}
+                    <option value="{{ dep }}" {% if form_data.department == dep %}selected{% endif %}>{{ dep }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Haftalık Çalışma Saati</label>
+            <input type="number" step="0.1" name="study_hours_per_week" value="{{ form_data.study_hours_per_week }}">
+        </div>
+
+        <div>
+            <label>Devam Oranı (%)</label>
+            <input type="number" step="0.1" name="attendance_rate" value="{{ form_data.attendance_rate }}">
+        </div>
+
+        <div>
+            <label>Önceki Not</label>
+            <input type="number" step="0.1" name="previous_score" value="{{ form_data.previous_score }}">
+        </div>
+
+        <div>
+            <label>Ödev Skoru</label>
+            <input type="number" step="0.1" name="assignment_score" value="{{ form_data.assignment_score }}">
+        </div>
+
+        <div>
+            <label>Quiz Ortalaması</label>
+            <input type="number" step="0.1" name="quiz_average" value="{{ form_data.quiz_average }}">
+        </div>
+
+        <div>
+            <label>Online Platform Saati</label>
+            <input type="number" step="0.1" name="online_platform_hours" value="{{ form_data.online_platform_hours }}">
+        </div>
+
+        <div>
+            <label>Günlük Uyku Saati</label>
+            <input type="number" step="0.1" name="sleep_hours" value="{{ form_data.sleep_hours }}">
+        </div>
+
+        <div>
+            <label>İnternet Erişimi</label>
+            <select name="internet_access">
+                <option value="1" {% if form_data.internet_access == 1 %}selected{% endif %}>Var</option>
+                <option value="0" {% if form_data.internet_access == 0 %}selected{% endif %}>Yok</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Proje Skoru</label>
+            <input type="number" step="0.1" name="project_score" value="{{ form_data.project_score }}">
+        </div>
+
+        <div>
+            <label>Katılım Skoru</label>
+            <input type="number" step="0.1" name="participation_score" value="{{ form_data.participation_score }}">
+        </div>
+
+        <div class="form-actions">
+            <button class="btn" type="submit">Tahmin Et</button>
+        </div>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-box {% if result.predicted_passed|int == 0 %}fail{% endif %}">
+    <h3>Tahmin Sonucu</h3>
+    <p><strong>Sonuç:</strong> {{ result.label }}</p>
+    <p><strong>Geçme İhtimali:</strong> {{ result.pass_probability }}%</p>
+    <p><strong>Kalma İhtimali:</strong> {{ result.fail_probability }}%</p>
+    <p><strong>Tahmin Zamanı:</strong> {{ result.created_at }}</p>
+</div>
+{% endif %}
+{% endblock %}

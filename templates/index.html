@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h2>Akıllı Veri Analitiği ve Makine Öğrenmesi Uygulaması</h2>
+    <p>
+        Bu uygulama, Google Cloud BigQuery ve BigQuery ML kullanarak öğrenci başarı tahmini yapan
+        bulut tabanlı bir makine öğrenmesi prototipidir. Veriler BigQuery üzerinde saklanır,
+        model BigQuery ML üzerinde eğitilir ve Flask arayüzü üzerinden tahmin yapılır.
+    </p>
+    <a class="btn" href="{{ url_for('predict') }}">Öğrenci Başarısı Tahmin Et</a>
+</section>
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Veri Saklama</h3>
+        <p>Öğrenci performans veri seti Google Cloud BigQuery tablosunda tutulur.</p>
+    </div>
+    <div class="card">
+        <h3>2. Model Eğitimi</h3>
+        <p>BigQuery ML ile logistic regression modeli bulut üzerinde eğitilir.</p>
+    </div>
+    <div class="card">
+        <h3>3. Tahmin</h3>
+        <p>Kullanıcıdan alınan yeni öğrenci bilgileriyle geçme/kalma tahmini yapılır.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Aktif Google Cloud Ayarları</h3>
+    <table>
+        <tr><th>Ayar</th><th>Değer</th></tr>
+        <tr><td>Project ID</td><td>{{ config.project_id }}</td></tr>
+        <tr><td>Dataset</td><td>{{ config.dataset }}</td></tr>
+        <tr><td>Table</td><td>{{ config.table }}</td></tr>
+        <tr><td>Model</td><td>{{ config.model }}</td></tr>
+        <tr><td>Location</td><td>{{ config.location }}</td></tr>
+    </table>
+</div>
+{% endblock %}

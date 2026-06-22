@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Projede Kullanılan BigQuery ML SQL Komutları</h2>
+    <p>Bu sayfada rapora ve GitHub dokümantasyonuna koyulabilecek temel SQL komutları listelenmiştir.</p>
+</div>
+
+<div class="card">
+    <h3>Veri Kontrolü</h3>
+<pre>SELECT *
+FROM `{{ project_id }}.{{ dataset }}.{{ table }}`
+LIMIT 10;</pre>
+</div>
+
+<div class="card">
+    <h3>Model Eğitimi</h3>
+<pre>CREATE OR REPLACE MODEL `{{ project_id }}.{{ dataset }}.{{ model }}`
+OPTIONS(
+  model_type = 'logistic_reg',
+  input_label_cols = ['passed'],
+  data_split_method = 'AUTO_SPLIT'
+) AS
+SELECT
+  department,
+  study_hours_per_week,
+  attendance_rate,
+  previous_score,
+  assignment_score,
+  quiz_average,
+  online_platform_hours,
+  sleep_hours,
+  internet_access,
+  project_score,
+  participation_score,
+  passed
+FROM `{{ project_id }}.{{ dataset }}.{{ table }}`;</pre>
+</div>
+
+<div class="card">
+    <h3>Model Değerlendirme</h3>
+<pre>SELECT *
+FROM ML.EVALUATE(
+  MODEL `{{ project_id }}.{{ dataset }}.{{ model }}`
+);</pre>
+</div>
+
+<div class="card">
+    <h3>Örnek Tahmin</h3>
+<pre>SELECT
+  predicted_passed,
+  predicted_passed_probs
+FROM ML.PREDICT(
+  MODEL `{{ project_id }}.{{ dataset }}.{{ model }}`,
+  (
+    SELECT
+      'Computer Engineering' AS department,
+      12.0 AS study_hours_per_week,
+      88.0 AS attendance_rate,
+      75.0 AS previous_score,
+      82.0 AS assignment_score,
+      78.0 AS quiz_average,
+      6.0 AS online_platform_hours,
+      7.0 AS sleep_hours,
+      1 AS internet_access,
+      85.0 AS project_score,
+      80.0 AS participation_score
+  )
+);</pre>
+</div>
+{% endblock %}

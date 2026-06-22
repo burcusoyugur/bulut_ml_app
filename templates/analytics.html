@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Veri Analizi</h2>
+    <p>Bu sayfa, BigQuery üzerinde saklanan öğrenci performans veri setinden temel istatistikleri çeker.</p>
+</div>
+
+<div class="grid">
+    <div class="card"><div class="metric">{{ summary.total_students }}</div><p>Toplam Öğrenci</p></div>
+    <div class="card"><div class="metric">{{ summary.passed_students }}</div><p>Geçen Öğrenci</p></div>
+    <div class="card"><div class="metric">{{ summary.failed_students }}</div><p>Kalan Öğrenci</p></div>
+    <div class="card"><div class="metric">{{ summary.avg_attendance_rate }}%</div><p>Ortalama Devam Oranı</p></div>
+</div>
+
+<div class="grid">
+    <div class="card"><h3>Ortalama Çalışma Saati</h3><div class="metric">{{ summary.avg_study_hours }}</div></div>
+    <div class="card"><h3>Ortalama Önceki Not</h3><div class="metric">{{ summary.avg_previous_score }}</div></div>
+    <div class="card"><h3>Ortalama Quiz</h3><div class="metric">{{ summary.avg_quiz_average }}</div></div>
+    <div class="card"><h3>Ortalama Proje Skoru</h3><div class="metric">{{ summary.avg_project_score }}</div></div>
+</div>
+
+<div class="card">
+    <h3>Bölümlere Göre Başarı Oranı</h3>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Bölüm</th>
+                <th>Öğrenci Sayısı</th>
+                <th>Geçme Oranı</th>
+                <th>Ortalama Çalışma Saati</th>
+                <th>Ortalama Devam</th>
+            </tr>
+            {% for row in departments %}
+            <tr>
+                <td>{{ row.department }}</td>
+                <td>{{ row.student_count }}</td>
+                <td>{{ row.pass_rate_percent }}%</td>
+                <td>{{ row.avg_study_hours }}</td>
+                <td>{{ row.avg_attendance_rate }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Başarı ile Değişkenler Arasındaki Korelasyon</h3>
+    <p class="muted">Pozitif değer, ilgili değişken arttıkça geçme ihtimalinin de artma eğiliminde olduğunu gösterir.</p>
+    <table>
+        <tr><th>Değişken</th><th>Korelasyon</th></tr>
+        <tr><td>Haftalık çalışma saati</td><td>{{ correlations.corr_study_hours }}</td></tr>
+        <tr><td>Devam oranı</td><td>{{ correlations.corr_attendance }}</td></tr>
+        <tr><td>Önceki not</td><td>{{ correlations.corr_previous_score }}</td></tr>
+        <tr><td>Ödev skoru</td><td>{{ correlations.corr_assignment }}</td></tr>
+        <tr><td>Quiz ortalaması</td><td>{{ correlations.corr_quiz }}</td></tr>
+        <tr><td>Proje skoru</td><td>{{ correlations.corr_project }}</td></tr>
+        <tr><td>Katılım skoru</td><td>{{ correlations.corr_participation }}</td></tr>
+    </table>
+</div>
+{% endblock %}

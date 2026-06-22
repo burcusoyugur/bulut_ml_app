@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Burcu ML App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="header">
+    <h1>Burcu ML App</h1>
+    <nav class="nav">
+        <a href="{{ url_for('index') }}">Ana Sayfa</a>
+        <a href="{{ url_for('analytics') }}">Veri Analizi</a>
+        <a href="{{ url_for('train') }}">Model Eğitimi</a>
+        <a href="{{ url_for('evaluate') }}">Model Değerlendirme</a>
+        <a href="{{ url_for('predict') }}">Tahmin</a>
+        <a href="{{ url_for('sample_sql') }}">SQL</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Model Değerlendirme</h2>
+    <p>BigQuery ML.EVALUATE fonksiyonu ile model performans metrikleri hesaplanır.</p>
+</div>
+
+{% if metrics %}
+<div class="card">
+    <h3>Değerlendirme Metrikleri</h3>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                {% for key in metrics.keys() %}
+                    <th>{{ key }}</th>
+                {% endfor %}
+            </tr>
+            <tr>
+                {% for value in metrics.values() %}
+                    <td>
+                        {% if value is number %}
+                            {{ "%.4f"|format(value) }}
+                        {% else %}
+                            {{ value }}
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Metriklerin Yorumu</h3>
+    <p>
+        Accuracy genel doğruluk oranını, precision pozitif tahminlerin ne kadar doğru olduğunu,
+        recall gerçek pozitiflerin ne kadar yakalandığını ve ROC AUC modelin sınıfları ayırma gücünü gösterir.
+    </p>
+</div>
+{% else %}
+<div class="card">
+    <p>Model metriği bulunamadı. Önce model eğitimi yapılmalıdır.</p>
+</div>
+{% endif %}
+{% endblock %}

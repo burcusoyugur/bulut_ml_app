@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Model Eğitimi</h2>
+    <p>
+        Bu bölüm, BigQuery ML üzerinde logistic regression modelini eğitir veya mevcut modeli yeniden oluşturur.
+        Eğitim işlemi doğrudan Google Cloud üzerinde gerçekleşir.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Model Adı</h3>
+    <p><strong>{{ model_name }}</strong></p>
+    <p class="muted">
+        Model eğitimi için hedef değişken <strong>passed</strong> kolonudur.
+        Diğer öğrenci performans değişkenleri giriş verisi olarak kullanılır.
+    </p>
+
+    <form method="POST">
+        <div class="form-actions">
+            <button class="btn" type="submit">Modeli BigQuery ML Üzerinde Eğit</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
